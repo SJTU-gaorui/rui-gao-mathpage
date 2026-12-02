@@ -159,3 +159,69 @@ html:lang(zh-Hans) .talks strong { line-height: 1.8; }
   .papers > li, .talks > li, .timeline > div, tr { break-inside: avoid; }
   a { text-decoration: none; color: inherit; }
 }
+
+
+/* Bilingual academic homepage layout */
+:root { --canvas: #f5f7fa; --panel: #fff; --tint: #eaf0f6; --ink: #212e3b; }
+body { background: var(--canvas); }
+.page { max-width: 1200px; padding-inline: clamp(20px, 4vw, 48px); }
+.masthead { border-top-width: 4px; padding-block: 10px; }
+.layout { grid-template-columns: 170px minmax(0, 1fr); column-gap: clamp(24px, 4.2vw, 55px); }
+.sidebar { padding-top: 42px; }
+.sidebar nav { gap: 4px; border: 0; }
+.sidebar nav a { border-left-width: 0; border-radius: 6px; padding: 8px 11px; margin: 0; }
+.sidebar nav a:hover, .sidebar nav a:focus-visible { background: var(--tint); }
+.sidebar-contact { margin-top: 28px; padding: 15px 11px 0; border-top: 1px solid var(--line); }
+main { padding-top: 36px; }
+main > section { background: var(--panel); padding: clamp(18px, 3vw, 34px); margin: 0 0 22px; border: 1px solid #dce4eb; border-radius: 12px; }
+.intro { background: linear-gradient(125deg, #e9f0f7, #f9fbfd 76%); }
+.intro > .eyebrow { margin-bottom: 8px; }
+.profile-header { grid-template-columns: minmax(0, 1fr) clamp(90px, 14vw, 150px); }
+.avatar { border-radius: 10px; }
+h1 { margin: 0 0 10px; font-size: clamp(2.2rem, 4.7vw, 3.65rem); }
+h1 span { font-size: .62em; white-space: nowrap; }
+.intro-text { margin-top: 18px; }
+.intro-text p:last-child { margin-bottom: 0; }
+h2 { margin-bottom: 15px; }
+.papers { padding-left: 1.45rem; }
+.papers > li { margin-bottom: 12px; padding: 0 0 12px .35rem; }
+.papers h3 { margin: 0 0 3px; font-weight: 600; line-height: 1.45; }
+.authors { color: var(--muted); line-height: 1.56; }
+.papers .paper-description { margin: 4px 0 2px; font-size: .9375rem; line-height: 1.55; }
+.papers .publication { margin-top: 3px; }
+.paper-link, .talk-link { display: inline-block; padding: 2px 8px; border-radius: 5px; background: var(--tint); color: var(--navy); font: 600 .875rem/1.55 system-ui, sans-serif; text-decoration: none; }
+.paper-link:hover, .talk-link:hover { color: var(--accent); text-decoration: underline; }
+.talk-link { margin-top: 8px; }
+.talks li { gap: 15px; margin-bottom: 17px; }
+.talks time { font-size: .875rem; }
+.featured-talks { border-radius: 8px; background: #eef3f8; padding: 14px 16px; margin-bottom: 22px; }
+.featured-talks li { margin-bottom: 0; }
+.featured-talks strong { color: var(--navy); font-weight: 600; }
+.featured-talks .talk-event { color: var(--navy); }
+.subheading { margin-bottom: 15px; }
+.timeline > div:last-child { margin-bottom: 0; }
+@media (max-width: 900px) {
+  .layout { grid-template-columns: 150px minmax(0, 1fr); }
+}
+@media (max-width: 680px) {
+  .sidebar { padding-top: 12px; }
+  .sidebar nav { flex-direction: row; flex-wrap: wrap; gap: 4px; padding-bottom: 0; }
+  .sidebar nav a { padding: 6px 8px; background: var(--tint); }
+  .sidebar-contact { display: none; }
+  main { padding-top: 18px; }
+  main > section { margin-bottom: 14px; }
+  .profile-header { gap: 10px; }
+  .talks time { padding-top: 0; }
+}
+@media (max-width: 460px) {
+  .masthead-affiliation { display: none; }
+  .profile-header { grid-template-columns: minmax(0, 1fr) 64px; }
+  .avatar { grid-row: auto; width: 100%; }
+  .position { font-size: 1rem; }
+  .affiliation { font-size: .92rem; line-height: 1.4; }
+}
+@media print {
+  body, .intro, .featured-talks { background: #fff; }
+  main > section { border: 0; padding: 0; margin-bottom: 20px; }
+  .paper-link, .talk-link { background: transparent; padding: 0; color: inherit; }
+}
