@@ -192,12 +192,15 @@ h2 { margin-bottom: 15px; }
 .paper-link, .talk-link { display: inline-block; padding: 2px 8px; border-radius: 5px; background: var(--tint); color: var(--navy); font: 600 .875rem/1.55 system-ui, sans-serif; text-decoration: none; }
 .paper-link:hover, .talk-link:hover { color: var(--accent); text-decoration: underline; }
 .talk-link { margin-top: 8px; }
-.talks li { gap: 15px; margin-bottom: 17px; }
+.talks > li { gap: 15px; margin-bottom: 10px; border-radius: 8px; background: #eef3f8; padding: 14px 16px; }
+.talks > li:last-child { margin-bottom: 0; }
+.talks-lead { margin-bottom: 22px; }
+.earlier-talks { margin-top: 16px; }
+.earlier-talks .talks > li:last-child { margin-bottom: 0; }
 .talks time { font-size: .875rem; }
-.featured-talks { border-radius: 8px; background: #eef3f8; padding: 14px 16px; margin-bottom: 22px; }
-.featured-talks li { margin-bottom: 0; }
-.featured-talks strong { color: var(--navy); font-weight: 600; }
-.featured-talks .talk-event { color: var(--navy); }
+.talks strong { color: var(--navy); font-weight: 600; }
+.talks .talk-event { color: var(--navy); }
+.talks .talk-link { margin-top: 5px; }
 .subheading { margin-bottom: 15px; }
 .timeline > div:last-child { margin-bottom: 0; }
 @media (max-width: 900px) {
@@ -221,7 +224,7 @@ h2 { margin-bottom: 15px; }
   .affiliation { font-size: .92rem; line-height: 1.4; }
 }
 @media print {
-  body, .intro, .featured-talks { background: #fff; }
+  body, .intro, .talks > li { background: #fff; }
   main > section { border: 0; padding: 0; margin-bottom: 20px; }
   .paper-link, .talk-link { background: transparent; padding: 0; color: inherit; }
 }
